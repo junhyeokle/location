@@ -1,26 +1,81 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg: #000000;
+  --text-primary: #ffffff;
+  --text-secondary: #D9D9D9;
+  --accent: #D6B25E;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: auto;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: #000000;
+  color: #ffffff;
+  font-family: 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
+
+::-webkit-scrollbar {
+  width: 0px;
+}
+
+::selection {
+  background: rgba(214, 178, 94, 0.25);
+  color: #ffffff;
+}
+
+.text-gold-gradient {
+  background: linear-gradient(135deg, #C9A84C 0%, #F0D080 40%, #E8C860 70%, #D6B25E 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+@keyframes floatY {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-14px); }
+}
+
+@keyframes waterRipple {
+  0%, 100% { opacity: 0.25; transform: scaleX(1) skewX(0deg); }
+  33% { opacity: 0.45; transform: scaleX(1.015) skewX(0.5deg); }
+  66% { opacity: 0.35; transform: scaleX(0.99) skewX(-0.3deg); }
+}
+
+@keyframes scrollArrow {
+  0%, 100% { transform: translateY(0) scaleY(1); opacity: 0.8; }
+  50% { transform: translateY(7px) scaleY(0.9); opacity: 0.3; }
+}
+
+@keyframes glowFade {
+  0%, 100% { opacity: 0.4; }
+  50% { opacity: 0.75; }
+}
+
+@keyframes markerPop {
+  0% { transform: scale(0) translateY(6px); opacity: 0; }
+  70% { transform: scale(1.15) translateY(-2px); opacity: 1; }
+  100% { transform: scale(1) translateY(0); opacity: 1; }
+}
+
+@keyframes markerRing {
+  0% { transform: scale(1); opacity: 0.6; }
+  100% { transform: scale(2.5); opacity: 0; }
+}
+
+.float-y { animation: floatY 7s ease-in-out infinite; }
+.water-ripple { animation: waterRipple 5s ease-in-out infinite; }
+.scroll-arrow { animation: scrollArrow 2.2s ease-in-out infinite; }
+.glow-fade { animation: glowFade 3s ease-in-out infinite; }
+
