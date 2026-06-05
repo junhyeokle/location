@@ -119,14 +119,14 @@ export default function FinalCTASection() {
             onMouseEnter={(e) => { e.currentTarget.style.backgroundColor = '#D6B25E'; e.currentTarget.style.color = '#000'; }}
             onMouseLeave={(e) => { e.currentTarget.style.backgroundColor = 'transparent'; e.currentTarget.style.color = '#D6B25E'; }}
             style={{
-              background: 'transparent',
-              border: '1px solid rgba(214,178,94,0.7)',
+              background: 'rgba(214,178,94,0.06)',
+              border: '1px solid rgba(214,178,94,0.35)',
               borderRadius: '2px',
               padding: '15px 50px',
               fontSize: 'clamp(11px, 1.3vw, 13px)',
               fontWeight: 400,
               letterSpacing: '0.25em',
-              color: '#D6B25E',
+              color: 'rgba(214,178,94,0.65)',
               cursor: 'pointer',
               fontFamily: 'inherit',
               transition: 'all 0.3s ease',
@@ -140,14 +140,14 @@ export default function FinalCTASection() {
             onMouseEnter={(e) => { e.currentTarget.style.backgroundColor = 'rgba(255,255,255,0.07)'; }}
             onMouseLeave={(e) => { e.currentTarget.style.backgroundColor = 'transparent'; }}
             style={{
-              background: 'transparent',
-              border: '1px solid rgba(255,255,255,0.22)',
+              background: 'rgba(255,255,255,0.03)',
+              border: '1px solid rgba(255,255,255,0.13)',
               borderRadius: '2px',
               padding: '15px 50px',
               fontSize: 'clamp(11px, 1.3vw, 13px)',
               fontWeight: 300,
               letterSpacing: '0.25em',
-              color: '#D9D9D9',
+              color: 'rgba(255,255,255,0.45)',
               cursor: 'pointer',
               fontFamily: 'inherit',
               transition: 'all 0.3s ease',

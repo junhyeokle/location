@@ -5,6 +5,7 @@ import Image from 'next/image';
 import { gsap } from 'gsap';
 import { useRouter } from 'next/navigation';
 import NavBar from '../components/NavBar';
+import HanbokDetailExhibition from '../components/HanbokDetailExhibition';
 
 const N   = 7;
 const CW  = 240;
@@ -29,10 +30,15 @@ function getSlot(idx: number, center: number): number {
 }
 
 export default function HanbokPage() {
-  const [center, setCenter] = useState(0);
-  const router    = useRouter();
-  const isAnim    = useRef(false);
-  const stepRef   = useRef(0.17);
+  const [center,     setCenter]     = useState(0);
+  const [showDetail, setShowDetail] = useState(false);
+  const [cardCw,     setCardCw]     = useState(CW);
+  const [cardCh,     setCardCh]     = useState(CH);
+  const router     = useRouter();
+  const isAnim     = useRef(false);
+  const stepRef    = useRef(0.17);
+  const centerRef  = useRef(0);
+  const mountedRef = useRef(false);
 
   const cardEls   = useRef<(HTMLDivElement | null)[]>(Array(N).fill(null));
   const labelRef  = useRef<HTMLParagraphElement>(null);
@@ -108,8 +114,43 @@ export default function HanbokPage() {
         0.1 + i * 0.065
       );
     });
+
+    // ── 반응형 resize ─────────────────────────────────
+    const onResize = () => {
+      const vw = window.innerWidth;
+      const vh = window.innerHeight;
+
+      // 너비 기준: vw * 0.19, 최소 170px (너무 작아지지 않게)
+      const cwByWidth = Math.max(170, Math.min(CW, Math.round(vw * 0.19)));
+      const chByWidth = Math.round(cwByWidth * (CH / CW));
+
+      // 높이 기준: 카드 상단이 타이틀 영역(약 320px) 아래에 오도록
+      // cardCh + cardOvf ≤ vh - 320  →  cardCh * 1.241 ≤ vh - 320
+      const chByHeight = Math.max(260, Math.floor((vh - 320) / 1.241));
+
+      const finalCH = Math.min(chByWidth, chByHeight);
+      const finalCW = Math.round(finalCH * (CW / CH));
+      setCardCw(finalCW);
+      setCardCh(finalCH);
+    };
+    window.addEventListener('resize', onResize);
+    return () => window.removeEventListener('resize', onResize);
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+
+  // ── 카드 크기 변경 시 step 재계산 + 즉시 재배치 ───────
+  useEffect(() => {
+    // 최초 마운트에선 건너뜀 (mount useEffect가 처리)
+    if (!mountedRef.current) { mountedRef.current = true; return; }
+    stepRef.current = Math.asin(Math.min((window.innerWidth / 2 - cardCw / 2) / R, 0.95)) / 2;
+    cardEls.current.forEach((el, i) => {
+      if (!el) return;
+      const slot = getSlot(i, centerRef.current);
+      const pos  = arcPos(slot);
+      gsap.set(el, { x: pos.x, y: pos.y, rotate: pos.rotate });
+    });
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [cardCw, cardCh]);
 
   // ── card click ───────────────────────────────────────
   function handleCardClick(clickedIdx: number) {
@@ -154,6 +195,7 @@ export default function HanbokPage() {
     });
 
     setCenter(newCenter);
+    centerRef.current = newCenter;
     setTimeout(() => { isAnim.current = false; }, 700);
   }
 
@@ -201,46 +243,42 @@ export default function HanbokPage() {
         >
           행궁동에서 만나는 특별한 한복 경험
         </p>
+        {/* Only active for 전통 한복 (index 0); fades when another card is centered */}
         <button
-          onClick={() => router.push(`/hanbok/${ITEMS[center].id}`)}
+          onClick={() => { if (center === 0) setShowDetail(true); }}
           style={{
-            background:    'rgba(255,255,255,0.10)',
-            border:        '1px solid rgba(255,255,255,0.2)',
+            background:    center === 0 ? 'rgba(255,255,255,0.10)' : 'rgba(255,255,255,0.03)',
+            border:        `1px solid ${center === 0 ? 'rgba(255,255,255,0.2)' : 'rgba(255,255,255,0.08)'}`,
             borderRadius:  '100px',
             padding:       '10px 28px',
-            color:         '#fff',
+            color:         center === 0 ? '#fff' : 'rgba(255,255,255,0.25)',
             fontSize:      '11px',
             fontWeight:    300,
             letterSpacing: '0.22em',
-            cursor:        'pointer',
+            cursor:        center === 0 ? 'pointer' : 'default',
             fontFamily:    'inherit',
-            transition:    'background 0.25s ease, border-color 0.25s ease',
+            transition:    'all 0.4s ease',
+            pointerEvents: center === 0 ? 'auto' : 'none',
           }}
-          onMouseEnter={e => {
-            e.currentTarget.style.background  = 'rgba(255,255,255,0.18)';
-            e.currentTarget.style.borderColor = 'rgba(255,255,255,0.4)';
-          }}
-          onMouseLeave={e => {
-            e.currentTarget.style.background  = 'rgba(255,255,255,0.10)';
-            e.currentTarget.style.borderColor = 'rgba(255,255,255,0.2)';
-          }}
+          onMouseEnter={e => { if (center === 0) { e.currentTarget.style.background = 'rgba(255,255,255,0.18)'; e.currentTarget.style.borderColor = 'rgba(255,255,255,0.4)'; } }}
+          onMouseLeave={e => { if (center === 0) { e.currentTarget.style.background = 'rgba(255,255,255,0.10)'; e.currentTarget.style.borderColor = 'rgba(255,255,255,0.2)'; } }}
         >
           자세히 살펴보기
         </button>
       </div>
 
       {/* ── Cards container ── */}
-      <div style={{ position: 'absolute', bottom: -OVF, left: '50%', zIndex: 10 }}>
+      <div style={{ position: 'absolute', bottom: -Math.round(OVF * cardCh / CH), left: '50%', zIndex: 10 }}>
         {ITEMS.map((item, i) => (
           <div
             key={i}
             ref={el => { cardEls.current[i] = el; }}
             style={{
               position:   'absolute',
-              width:      CW,
-              height:     CH,
-              top:        -CH,
-              left:       -(CW / 2),
+              width:      cardCw,
+              height:     cardCh,
+              top:        -cardCh,
+              left:       -(cardCw / 2),
               cursor:     i === center ? 'default' : 'pointer',
               userSelect: 'none',
               willChange: 'transform, opacity',
@@ -252,7 +290,7 @@ export default function HanbokPage() {
                 position:     'relative',
                 width:        '100%',
                 height:       '100%',
-                borderRadius: `${CW / 2}px ${CW / 2}px 18px 18px`,
+                borderRadius: `${cardCw / 2}px ${cardCw / 2}px 18px 18px`,
                 background:   '#151515',
                 border:       '1px solid rgba(255,255,255,0.08)',
                 overflow:     'hidden',
@@ -262,13 +300,18 @@ export default function HanbokPage() {
                 src={item.photo}
                 alt={item.title}
                 fill
-                sizes={`${CW}px`}
+                sizes={`${cardCw}px`}
                 style={{ objectFit: 'cover', objectPosition: 'top center' }}
               />
             </div>
           </div>
         ))}
       </div>
+
+      {/* ── Detail exhibition overlay (mounted only for 전통 한복) ── */}
+      {showDetail && (
+        <HanbokDetailExhibition onClose={() => setShowDetail(false)} />
+      )}
     </div>
   );
 }

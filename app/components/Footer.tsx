@@ -40,7 +40,7 @@ export default function Footer() {
               marginBottom: '20px',
             }}
           >
-            Deunghwa Haenggung
+            GANADARA
           </p>
           <p
             style={{
@@ -112,7 +112,7 @@ export default function Footer() {
               031-000-0000
             </a>
             <a
-              href="mailto:info@deunghwa.kr"
+              href="mailto:info@ganadara.kr"
               style={{
                 color: '#888',
                 fontSize: '12px',
@@ -124,7 +124,7 @@ export default function Footer() {
               onMouseEnter={(e) => (e.currentTarget.style.color = '#D6B25E')}
               onMouseLeave={(e) => (e.currentTarget.style.color = '#555')}
             >
-              info@deunghwa.kr
+              info@ganadara.kr
             </a>
             <p style={{ color: '#444', fontSize: '11px', fontWeight: 300, letterSpacing: '0.04em', marginTop: '4px' }}>
               운영 10:00 — 18:00<br />
@@ -147,7 +147,7 @@ export default function Footer() {
             인스타그램
           </p>
           <a
-            href="https://instagram.com/deunghwa_haenggung"
+            href="https://instagram.com/somenights_tomorrow"
             target="_blank"
             rel="noopener noreferrer"
             style={{
@@ -169,7 +169,7 @@ export default function Footer() {
               <circle cx="12" cy="12" r="4" />
               <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
             </svg>
-            @deunghwa_haenggung
+            @somenights_tomorrow
           </a>
           <p style={{ color: '#333', fontSize: '11px', fontWeight: 300, marginTop: '8px', letterSpacing: '0.04em', lineHeight: 1.6 }}>
             일상의 기록과<br />

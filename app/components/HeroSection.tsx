@@ -70,6 +70,7 @@ export default function HeroSection() {
             alt="등화행궁 한복"
             fill
             priority
+            unoptimized
             sizes="100vw"
             style={{ objectFit: 'cover', objectPosition: 'center 35%' }}
           />
@@ -129,7 +130,7 @@ export default function HeroSection() {
               lineHeight: 1.6,
             }}
           >
-            빛을 스치는, 천의 결
+            빛이 깃든 한복, 행궁의 결을 걷다
           </p>
         </div>
       </div>

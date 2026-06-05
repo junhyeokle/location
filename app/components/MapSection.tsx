@@ -146,6 +146,7 @@ export default function MapSection() {
             borderRadius: '8px',
             overflow: 'hidden',
             position: 'relative',
+            opacity: 0.72,
             boxShadow: '0 32px 80px rgba(0,0,0,0.5), 0 0 0 1px rgba(255,255,255,0.08)',
           }}>
             <svg className="absolute inset-0 w-full h-full" viewBox="0 0 460 500" preserveAspectRatio="xMidYMid slice">
@@ -222,7 +223,7 @@ export default function MapSection() {
           </h2>
 
           <p style={{ color: '#D9D9D9', fontSize: 'clamp(12px, 1.5vw, 16px)', fontWeight: 300, letterSpacing: '0.04em', lineHeight: 1.8, marginBottom: '1.8rem' }}>
-            등화행궁이<br />
+            가나다라가<br />
             가장 아름다운 길을 안내합니다.
           </p>
 
@@ -293,11 +294,11 @@ export default function MapSection() {
               whileTap={{ scale: 0.97 }}
               transition={{ duration: 0.2 }}
               style={{
-                background: 'transparent',
-                border: '1px solid rgba(255,255,255,0.35)', borderRadius: '2px',
+                background: 'rgba(255,255,255,0.04)',
+                border: '1px solid rgba(255,255,255,0.18)', borderRadius: '2px',
                 padding: '12px 32px',
                 fontSize: '11px', fontWeight: 300,
-                letterSpacing: '0.22em', color: '#ffffff',
+                letterSpacing: '0.22em', color: 'rgba(255,255,255,0.5)',
                 cursor: 'pointer', fontFamily: 'inherit',
                 transition: 'all 0.3s ease',
               }}
