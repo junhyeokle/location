@@ -28,7 +28,7 @@ export default function Footer() {
               marginBottom: '8px',
             }}
           >
-            가나다라
+            이춘섭 명인 한복
           </h2>
           <p
             style={{
@@ -40,7 +40,7 @@ export default function Footer() {
               marginBottom: '20px',
             }}
           >
-            GANADARA
+            MASTER HANBOK
           </p>
           <p
             style={{
@@ -192,7 +192,7 @@ export default function Footer() {
         }}
       >
         <p style={{ color: '#2a2a2a', fontSize: '11px', fontWeight: 300, letterSpacing: '0.08em' }}>
-          © 2025 가나다라 · 이춘섭 명인 한복. All rights reserved.
+          © 2025 이춘섭 명인 한복. All rights reserved.
         </p>
         <p style={{ color: '#222', fontSize: '10px', fontWeight: 300, letterSpacing: '0.06em' }}>
           사업자등록번호 000-00-00000 · 통신판매업신고 제0000-수원-0000호

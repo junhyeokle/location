@@ -73,7 +73,7 @@ export default function NavBar() {
             fontFamily: 'inherit',
           }}
         >
-          가나다라
+          이춘섭 명인 한복
         </button>
 
         {/* Desktop nav */}

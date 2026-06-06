@@ -78,7 +78,7 @@ export default function HeroSection() {
 
         <div
           className="absolute inset-0"
-          style={{ background: 'linear-gradient(to bottom, rgba(0,0,0,0.25) 0%, rgba(0,0,0,0.1) 40%, rgba(0,0,0,0.15) 60%, rgba(0,0,0,0.7) 100%)' }}
+          style={{ background: 'linear-gradient(to bottom, rgba(0,0,0,0.35) 0%, rgba(0,0,0,0.45) 40%, rgba(0,0,0,0.45) 60%, rgba(0,0,0,0.75) 100%)' }}
         />
         <div
           className="absolute bottom-0 left-0 right-0"
@@ -115,19 +115,21 @@ export default function HeroSection() {
               letterSpacing: '0.18em',
               lineHeight: 1,
               marginBottom: '0.55em',
+              textShadow: '0 4px 24px rgba(0,0,0,0.75)',
             }}
           >
-            가나다라
+            이춘섭 명인 한복
           </h1>
           <p
             ref={subtitleRef}
             style={{
               opacity: 0,
-              color: '#D9D9D9',
+              color: '#ffffff',
               fontSize: 'clamp(13px, 2vw, 21px)',
               fontWeight: 300,
               letterSpacing: '0.3em',
               lineHeight: 1.6,
+              textShadow: '0 2px 14px rgba(0,0,0,0.95), 0 0 40px rgba(0,0,0,0.9)',
             }}
           >
             빛이 깃든 한복, 행궁의 결을 걷다

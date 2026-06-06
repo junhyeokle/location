@@ -223,7 +223,7 @@ export default function MapSection() {
           </h2>
 
           <p style={{ color: '#D9D9D9', fontSize: 'clamp(12px, 1.5vw, 16px)', fontWeight: 300, letterSpacing: '0.04em', lineHeight: 1.8, marginBottom: '1.8rem' }}>
-            가나다라가<br />
+            이춘섭 명인 한복이<br />
             가장 아름다운 길을 안내합니다.
           </p>
 
